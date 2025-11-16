@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uzay Kahvaltı & Kafe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-purple: #9b59b6;
+            --accent-orange: #e67e22;
+            --light-bg: #ecf0f1;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icons {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .logo-sun {
+            font-size: 2.5rem;
+            animation: rotate 20s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 200, 0, 0.5));
+        }
+
+        .logo-moon {
+            font-size: 2.3rem;
+            animation : rotate 20s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(155, 89, 182, 0.5));
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-orange));
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.9) 0%, rgba(52, 73, 94, 0.9) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%239b59b6;stop-opacity:0.3" /><stop offset="100%" style="stop-color:%23e67e22;stop-opacity:0.3" /></linearGradient></defs><rect fill="url(%23grad1)" width="1200" height="800"/><circle fill="%239b59b6" cx="200" cy="150" r="100" opacity="0.2"/><circle fill="%23e67e22" cx="900" cy="600" r="150" opacity="0.2"/><circle fill="%239b59b6" cx="1000" cy="200" r="80" opacity="0.15"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '☕';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.05;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-content h1 .logo-sun,
+        .hero-content h1 .logo-moon {
+            font-size: 4rem;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s;
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1.2s;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1.4s;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-orange) 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(155, 89, 182, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-orange));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-orange));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-card h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 6rem 2rem;
+            background: var(--light-bg);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .menu-tab:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .menu-tab.active {
+            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-orange) 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-orange));
+            opacity: 0.05;
+            border-radius: 0 0 0 100%;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover::before {
+            width: 200px;
+            height: 200px;
+            opacity: 0.1;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(155, 89, 182, 0.2);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .menu-item .price {
+            color: var(--accent-orange);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .menu-item p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .menu-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-orange));
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background: var(--light-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gallery-item::before {
+            content: '🍳';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-orange);
+        }
+
+        .contact-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-orange);
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-content .subtitle {
+                font-size: 1.3rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icons">
+                    <span class="logo-sun">☀️</span>
+                    <span class="logo-moon">🌓</span>
+                </div>
+                <span>Uzay</span>
+            </div>
+            <ul>
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#about">Hakkımızda</a></li>
+                <li><a href="#menu">Menü</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="#contact">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1><span class="logo-sun">☀️</span> Uzay Kahvaltı & Kafe <span class="logo-moon">🌓</span></h1>
+            <p class="subtitle">Sabahları Kahvaltı - Öğleden Sonra Kafe</p>
+            <p>Güne lezzetli bir başlangıç yapın, öğleden sonra keyifli bir mola verin</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">Menüyü İncele</a>
+                <a href="#contact" class="btn btn-secondary">Rezervasyon</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Hoş Geldiniz</h2>
+            <p class="section-subtitle">Uzay Kahvaltı & Kafe'de sizi eşsiz lezzetler bekliyor</p>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-icon">🥐</div>
+                    <h3>Kahvaltı Keyfi</h3>
+                    <p>Sabahları taze ve lezzetli serpme kahvaltı menümüz ile güne harika bir başlangıç yapın.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">☕</div>
+                    <h3>Kafe Atmosferi</h3>
+                    <p>Öğleden sonraları sıcak kahveniz eşliğinde rahat ve huzurlu bir ortamda vakit geçirin.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🍰</div>
+                    <h3>Tatlı Molalar</h3>
+                    <p>Ev yapımı tatlılar ve özel kurabiyelermiz ile tatlı molaların tadını çıkarın.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">Menümüz</h2>
+            <p class="section-subtitle">Özenle hazırlanmış lezzetler</p>
+            
+            <div class="menu-tabs">
+                <div class="menu-tab active">🥐 Kahvaltı</div>
+                <div class="menu-tab">☕ İçecekler</div>
+                <div class="menu-tab">🍰 Tatlılar</div>
+            </div>
+
+            <div class="menu-grid">
+                {% for item in menu_items %}
+                <div class="menu-item" data-category="{{ item.category }}">
+                    <div class="menu-item-header">
+                        <h3>{{ item.emoji }} {{ item.name }}</h3>
+                        <span class="price">₺{{ item.price }}</span>
+                    </div>
+                    <p>{{ item.description }}</p>
+                    {% if item.is_popular %}
+                    <span class="menu-badge">Popüler</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Galeri</h2>
+            <p class="section-subtitle">Lezzetlerimizden kareler</p>
+            <div class="gallery-grid">
+                <div class="gallery-item"></div>
+                <div class="gallery-item"></div>
+                <div class="gallery-item"></div>
+                <div class="gallery-item"></div>
+                <div class="gallery-item"></div>
+                <div class="gallery-item"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Bize Ulaşın</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Sizi ağırlamaktan mutluluk duyarız</p>
+            <div class="contact-grid">
+                {% if restaurant_info %}
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Adres</h3>
+                    <p>{{ restaurant_info.address|linebreaks }}</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Telefon</h3>
+                    <p>{{ restaurant_info.phone1 }}
+                    {% if restaurant_info.phone2 %}<br>{{ restaurant_info.phone2 }}{% endif %}</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">⏰</div>
+                    <h3>Çalışma Saatleri</h3>
+                    <p><strong>Kahvaltı:</strong> {{ restaurant_info.breakfast_start|time:"H:i" }} - {{ restaurant_info.breakfast_end|time:"H:i" }}<br>
+                    <strong>Kafe:</strong> {{ restaurant_info.cafe_start|time:"H:i" }} - {{ restaurant_info.cafe_end|time:"H:i" }}<br>
+                    Her Gün Açık</p>
+                </div>
+                {% else %}
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Adres</h3>
+                    <p>Bilgi girilmemiş</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Telefon</h3>
+                    <p>Bilgi girilmemiş</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">⏰</div>
+                    <h3>Çalışma Saatleri</h3>
+                    <p>Bilgi girilmemiş</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <div class="logo-icons">
+                    <span class="logo-sun">☀️</span>
+                    <span class="logo-moon">🌓</span>
+                </div>
+                <span>Uzay Kahvaltı & Kafe</span>
+            </div>
+            <div class="social-links">
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Twitter">🐦</a>
+            </div>
+            <p>&copy; 2025 Uzay Kahvaltı & Kafe. Tüm hakları saklıdır.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.7;">Güne güzel bir başlangıç ✨</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+
+        // Menu tabs functionality with filtering
+       const menuTabs = document.querySelectorAll('.menu-tab');
+       const menuItems = document.querySelectorAll('.menu-item');
+
+        menuTabs.forEach((tab, index) => {
+        tab.addEventListener('click', function() {
+        // Aktif tab'ı değiştir
+        menuTabs.forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Kategori belirle
+        let category;
+        if (index === 0) category = 'kahvalti';
+        else if (index === 1) category = 'icecek';
+        else if (index === 2) category = 'tatli';
+        
+        // Ürünleri filtrele
+        menuItems.forEach(item => {
+            if (item.getAttribute('data-category') === category) {
+                item.style.display = 'block';
+                item.style.animation = 'fadeInUp 0.5s';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+});
+
+// İlk yüklemede kahvaltıları göster
+document.addEventListener('DOMContentLoaded', function() {
+    menuItems.forEach(item => {
+        if (item.getAttribute('data-category') === 'kahvalti') {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+});
+        
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-item, .about-card, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
